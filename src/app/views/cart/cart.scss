@@ -1,0 +1,68 @@
+@use '../../styles/variables.scss' as v;
+
+.cart {
+  /** Üres kosár állapot */
+  &__empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    border: 2px dashed v.$clr-border;
+    border-radius: v.$radius-md;
+    background: v.$clr-bg-card;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    text-align: center;
+    font-family: v.$font-family-base;
+    color: v.$clr-text-muted;
+  }
+
+  /** Üres kosár üzenet */
+  &__empty {
+    font-weight: bold;
+    text-align: center;
+    color: v.$clr-text-default;
+  }
+
+  /** Vissza a termékekhez link */
+  &__back-link {
+    display: inline-block;
+    margin-top: v.$spacing-md;
+    text-decoration: none;
+    color: v.$clr-primary;
+    font-weight: bold;
+    text-align: center;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  /** Kosár tételek listája */
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 300px));
+    gap: v.$spacing-md;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+  }
+
+  /** Egy kosár tétel */
+  &__item {
+    // ide jöhet extra styling ha kell a product-card köré
+  }
+
+  /** Kosár összegzés és fizetés gomb */
+  &__summary {
+    margin-top: v.$spacing-lg;
+    padding: v.$spacing-md;
+    border-top: 1px solid v.$clr-border;
+    text-align: right;
+
+    p {
+      margin: v.$spacing-xs 0;
+    }
+  }
+}

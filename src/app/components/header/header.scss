@@ -1,0 +1,62 @@
+@use '../../styles/variables.scss' as v;
+
+.header {
+  background: v.$clr-primary;
+  color: v.$clr-primary-contrast;
+  padding: v.$spacing-md;
+
+  /** Tartalom középre igazítása és elrendezés */
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: v.$spacing-md;
+  }
+
+  /** Márka / Logo */
+  &__brand {
+    font-size: v.$font-xl;
+
+    /** Márka link */
+    a {
+      text-decoration: none;
+      color: v.$clr-primary-contrast;
+
+      &.active {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  /** Navigációs menü */
+  &__nav {
+    .header__list {
+      list-style: none;
+      display: flex;
+      gap: v.$spacing-md;
+      padding: 0;
+      margin: 0;
+
+      /** Navigációs elem */
+      .header__item {
+        /** Navigációs link */
+        .header__link {
+          color: v.$clr-primary-contrast;
+          font-weight: bold;
+          text-decoration: none;
+
+          /** Hover állapot */
+          &:hover {
+            text-decoration: underline;
+          }
+
+          /** Aktív állapot */
+          &.active {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}

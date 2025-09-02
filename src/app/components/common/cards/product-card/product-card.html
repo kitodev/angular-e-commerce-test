@@ -1,0 +1,66 @@
+<div class="product-card">
+  <!-- 🔹 Termék Képe -->
+  <div class="product-card__image">
+    <img [src]="product().img" [alt]="product().name" />
+  </div>
+
+  <!-- 🔹 Termék Név -->
+  <h2 class="product-card__title">{{ product().name }}</h2>
+
+  <!-- 🔹 Termék Ár -->
+  <h3 class="product-card__price">
+    <!-- Ha nem a kosár nézetben vagyunk -->
+    @if (!isCart()) {
+    $ {{ product().price }} } 
+    
+    <!-- Ha kosár nézetben vagyunk -->
+    @else { $ {{ product().price * quantity() }}
+    }
+  </h3>
+
+  <!-- 🔹 Elérhető Mennyiség -->
+  <p class="product-card__availability">Available: {{ product().availableAmount }}</p>
+
+  <!-- 🔹 Kosárhoz hozzáadás (Ha nem a kosár nézetben vagyunk) -->
+  @if (!isCart()) {
+  <div class="product-card__actions">
+    <!-- Mennyiség kiválasztása -->
+    <input
+      type="number"
+      class="product-card__input"
+      [(ngModel)]="product().selectedQuantity"
+      [min]="product().minOrderAmount"
+      [max]="product().availableAmount"
+      [disabled]="product().availableAmount < product().minOrderAmount"
+    />
+
+    <!-- Kosárba gomb -->
+    <button
+      class="product-card__button"
+      [disabled]="product().availableAmount < product().minOrderAmount"
+      (click)="
+        addToCartEvent.emit({
+          product: product(),
+          quantity: product().selectedQuantity || product().minOrderAmount
+        })
+      "
+    >
+      Add to Cart
+    </button>
+  </div>
+  }
+
+  <!-- 🔹 Kosár nézet (Ha már a kosárban vagyunk) -->
+  @else {
+  <!-- Kosárban lévő mennyiség megjelenítése -->
+  <p class="product-card__quantity">Quantity: {{ quantity() }}</p>
+
+  <!-- Termék eltávolítása a kosárból -->
+  <button
+    class="product-card__button product-card__button--remove"
+    (click)="removeFromCartEvent.emit(product())"
+  >
+    Remove
+  </button>
+  }
+</div>

@@ -1,0 +1,38 @@
+<section class="products">
+  <div class="container">
+    <ul class="products-list">
+      <!-- Hibaüzenet -->
+      @if (error()) {
+      <li>
+        <span class="products-list__error"> ⚠️ {{ error() }} </span>
+      </li>
+      }
+
+      <!-- Betöltés -->
+      @else if (loading()) {
+      <li>
+        <span class="products-list__spinner">Loading...</span>
+      </li>
+      }
+
+      <!-- Termék Lista -->
+      @else { @for (product of products(); track product.id) {
+      <li>
+        <app-product-card
+          class="products-list__card"
+          [product]="product"
+          (addToCartEvent)="addToCart($event)"
+        >
+        </app-product-card>
+      </li>
+      }
+
+      <!-- Üres Lista -->
+      @empty {
+      <li>
+        <span class="products-list__empty">No product found.</span>
+      </li>
+      } }
+    </ul>
+  </div>
+</section>

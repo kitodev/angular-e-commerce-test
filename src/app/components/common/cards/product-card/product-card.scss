@@ -1,0 +1,93 @@
+@use '../../../../styles/variables.scss' as v;
+
+/** Termék kártya stílusok */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // max-width: 300px;
+  padding: v.$spacing-md;
+  border: 1px solid v.$clr-border;
+  border-radius: v.$radius-md;
+  background: v.$clr-bg-card;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  font-family: v.$font-family-base;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  @media screen and (max-width: 578px) {
+    max-width: 100%;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  /** Termék kép */
+  &__image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 160px;
+    width: 100%;
+    margin-bottom: v.$spacing-sm;
+    overflow: hidden;
+    user-select: none;
+
+    img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+  }
+
+  /** Termék információk */
+  &__title {
+    font-size: v.$font-lg;
+    margin: v.$spacing-xs 0;
+    color: v.$clr-text-default;
+  }
+
+  /** Termék ár */
+  &__price {
+    font-size: v.$font-md;
+    font-weight: bold;
+    color: v.$clr-primary;
+    margin-bottom: v.$spacing-sm;
+  }
+
+  /** Raktárkészlet információ */
+  &__availability {
+    font-size: v.$font-sm;
+    color: v.$clr-text-muted;
+    margin-bottom: v.$spacing-sm;
+  }
+
+  /** Mennyiség választó és gombok */
+  &__actions {
+    display: flex;
+    gap: v.$spacing-sm;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: v.$spacing-sm;
+  }
+
+  /** Mennyiség input */
+  &__input {
+    width: 70px;
+    padding: v.$spacing-xs;
+    text-align: center;
+    border: 1px solid v.$clr-border;
+    border-radius: v.$radius-sm;
+    font-size: v.$font-sm;
+  }
+
+  /** Mennyiség szöveg */
+  &__quantity {
+    margin: v.$spacing-sm 0;
+    font-size: v.$font-sm;
+    color: v.$clr-text-default;
+  }
+}

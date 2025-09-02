@@ -1,0 +1,34 @@
+<section class="cart">
+  <div class="container">
+    <!-- Üres kosár állapot -->
+    @if (cartItems().length === 0) {
+    <div class="cart__empty-state">
+      <p class="cart__empty">Your cart is empty.</p>
+      <a class="cart__back-link" routerLink="/products">Back to products page</a>
+    </div>
+    }
+
+    <!-- Kosár elemek -->
+    @else {
+    <ul class="cart__list">
+      @for (item of cartItems(); track item.product.id) {
+      <li class="cart__item">
+        <app-product-card
+          [product]="item.product"
+          [isCart]="true"
+          [quantity]="item.quantity"
+          (removeFromCartEvent)="removeItem(item.product.id)"
+        ></app-product-card>
+      </li>
+      }
+    </ul>
+
+    <!-- Kosár összegzés -->
+    <div class="cart__summary">
+      <p>Total quantity: {{ totalQuantity() }}</p>
+      <p>Total price: {{ totalPrice() | currency }}</p>
+      <button class="primary lg" type="button" (click)="clearCart()">Clear cart</button>
+    </div>
+    }
+  </div>
+</section>

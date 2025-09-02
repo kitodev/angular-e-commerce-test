@@ -1,0 +1,34 @@
+<header class="header">
+  <div class="container">
+    <!-- 🔹 Oldal / Brand név -->
+    <h1 class="header__brand">
+      <a routerLink="/"> Ecommerce-Task </a>
+    </h1>
+
+    <!-- 🔹 Navigáció -->
+    <nav class="header__nav">
+      <ul class="header__list">
+        <li class="header__item">
+          <a
+            routerLink="/products"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="header__link"
+          >
+            Products
+          </a>
+        </li>
+        <li class="header__item">
+          <a
+            routerLink="/cart"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="header__link"
+          >
+            Cart
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
