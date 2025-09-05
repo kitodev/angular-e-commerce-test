@@ -11,7 +11,6 @@ export class ApiService {
       timeout: 5000,
     });
 
-    // Interceptorok, ha kell
     this.axios.interceptors.response.use(
       (response) => response,
       (error) => {

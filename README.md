@@ -1,79 +1,80 @@
-# 🛒 Angular E-commerce Demo
+🛒 Angular E-commerce Demo
 
-**Projekt célja:**  
-Egyszerű front-end e-commerce alkalmazás Angular keretrendszerben, a termékek listázására és kosár funkciók kezelésére.
+Project Goal:
+A simple front-end e-commerce application built with the Angular framework for listing products and managing cart functionality.
 
----
+📌 Features
+Product Listing (/products page)
 
-## 📌 Features / Funkciók
+Display product image, name, price, available quantity, and minimum order quantity.
 
-### Termékek listázása (`/products` oldal)
-- Termékek képe, neve, ára, elérhető mennyisége, minimum rendelési mennyiség megjelenítése.
-- Kosárba helyezés különböző mennyiségekkel, `minOrderAmount` figyelembevételével.
-- Hozzáadáskor a `availableAmount` automatikusan csökken.
-- Nem lehet többet rendelni, mint ami elérhető.
+Add to cart with different quantities, respecting minOrderAmount.
 
-### Kosár oldal (`/cart` oldal)
-- Kosár tartalmának listázása, minden termék mennyiségével.
-- Összesített mennyiség és ár számítása.
-- Termékek eltávolítása a kosárból és mennyiség visszaállítása az elérhető termékekhez.
+When added, the availableAmount decreases automatically.
 
-### Általános
-- Responsive design minden képernyőmérethez.
-- Clean, reusable code Angular 20 syntax használatával.
-- Modern SCSS változók és typography rendszer (`Urbanist` font, spacing és color scale).
+Cannot order more than the available stock.
 
----
+Cart Page (/cart page)
 
-## 📦 Tech Stack
+Display cart contents with product quantities.
 
-- **Angular 20** (standalone components, signals, computed)  
-- **TypeScript 5**  
-- **SCSS** (variables, BEM-style class naming)  
-- **API:** `https://63c10327716562671870f959.mockapi.io/products`  
-- **State management:** Signals (`ProductStore`, `CartStore`)  
+Calculate total quantity and price.
 
----
+Remove products from the cart and restore their availability.
 
+General
 
-## ⚡ Usage / Telepítés
+Responsive design for all screen sizes.
 
-### Projekt klónozása
-```bash
+Clean, reusable code using Angular 20 syntax.
+
+Modern SCSS variables and typography system (Urbanist font, spacing and color scale).
+
+📦 Tech Stack
+
+Angular 20 (standalone components, signals, computed)
+
+TypeScript 5
+
+SCSS (variables, BEM-style class naming)
+
+API: https://63c10327716562671870f959.mockapi.io/products
+
+State management: Signals (ProductStore, CartStore)
+
+⚡ Usage / Installation
+Clone the Project
 git clone <repo-url>
 cd angular-ecommerce-demo
-```
 
-### Alkalmazás indítása
-```bash
+Start the Application
 ng serve
-```
 
-### 🧩 State Management
+🧩 State Management
+ProductStore
 
-#### ProductStore
-- Kezeli a termékek listázását az API-ból.
-- Fő függvények: `loadProducts()`, `decrementProductAmount()`
+Handles product listing from the API.
 
-#### CartStore
-- Kosár állapotának tárolása, quantity és total számítások.
-- Fő függvények: `addToCart()`, `updateQuantity()`, `removeFromCart()`, `clearCart()`
+Main functions: loadProducts(), decrementProductAmount()
 
----
+CartStore
 
-### 📐 Styling
-- SCSS változók (`variables.scss`)
-- Color system, spacing scale, typography, font-family
-- BEM naming convention a komponensekhez
-- Responsive grid minden listában (auto-fit + minmax)
+Stores cart state, handles quantity and total calculations.
 
----
+Main functions: addToCart(), updateQuantity(), removeFromCart(), clearCart()
 
-### ✅ Remaining / Teendők
-- Unit és e2e tesztek (Jest/Karma + Cypress)
-- Részletes dokumentáció a funkciókhoz
+📐 Styling
 
----
+SCSS variables (variables.scss)
 
+Color system, spacing scale, typography, font-family
 
+BEM naming convention for components
 
+Responsive grid in all lists (auto-fit + minmax)
+
+✅ Remaining / To-Do
+
+Unit and e2e tests (Jest/Karma + Cypress)
+
+Detailed documentation of functionalities

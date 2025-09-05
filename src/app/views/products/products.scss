@@ -10,25 +10,21 @@
   text-align: center;
 
   li {
-    /* Spinner állapot */
     .products-list__spinner {
       color: v.$clr-primary;
       font-weight: bold;
     }
 
-    /* Hibaüzenet */
     .products-list__error {
       color: v.$clr-error;
       font-weight: bold;
     }
 
-    /* Üres lista üzenet */
     .products-list__empty {
       font-weight: bold;
       color: v.$clr-text-secondary;
     }
 
-    /* Termék kártya */
     .products-list__card {
       width: 100%;
       height: 100%;

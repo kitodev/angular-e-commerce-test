@@ -19,7 +19,6 @@ export class ProductCardComponent {
   removeFromCartEvent = output<Product>();
 
   ngOnInit() {
-    // Ha a selectedQuantity nincs beállítva, állítsuk be a minOrderAmount-ra
     const product = this.product();
     if (product && (product.selectedQuantity === undefined || product.selectedQuantity === null)) {
       product.selectedQuantity = product.minOrderAmount;

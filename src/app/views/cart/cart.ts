@@ -20,16 +20,12 @@ export class CartPage implements OnInit {
   totalPrice = this.cartStore.totalPrice;
   totalQuantity = this.cartStore.totalQuantity;
 
-  ngOnInit(): void {
-    // Itt lehetne API hívás vagy tracking logika
-  }
+  ngOnInit(): void {}
 
-  /** Egy elem eltávolítása a kosárból */
   removeItem(productId: string): void {
     this.cartStore.removeFromCart(productId);
   }
 
-  /** Teljes kosár törlése */
   clearCart(): void {
     this.cartStore.clearCart();
   }

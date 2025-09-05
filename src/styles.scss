@@ -36,7 +36,6 @@ body {
   margin: 0 auto;
 }
 
-/** Gombok */
 button {
   padding: v.$spacing-xs v.$spacing-md;
   border: none;
@@ -66,7 +65,6 @@ button {
     cursor: not-allowed;
   }
 
-  /** Eltávolítás gomb speciális stílus */
   &.remove {
     background: v.$clr-error;
 

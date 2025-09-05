@@ -1,6 +1,5 @@
 <section class="cart">
   <div class="container">
-    <!-- Üres kosár állapot -->
     @if (cartItems().length === 0) {
     <div class="cart__empty-state">
       <p class="cart__empty">Your cart is empty.</p>
@@ -8,7 +7,6 @@
     </div>
     }
 
-    <!-- Kosár elemek -->
     @else {
     <ul class="cart__list">
       @for (item of cartItems(); track item.product.id) {
@@ -23,7 +21,6 @@
       }
     </ul>
 
-    <!-- Kosár összegzés -->
     <div class="cart__summary">
       <p>Total quantity: {{ totalQuantity() }}</p>
       <p>Total price: {{ totalPrice() | currency }}</p>

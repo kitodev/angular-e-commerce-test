@@ -2,9 +2,6 @@ import { Injectable, signal } from '@angular/core';
 import { Product } from '../models/product.model';
 import { ProductsService } from '../services/product.service';
 
-/**
- * Store a termékek állapotának kezelésére (loading, error, products).
- */
 @Injectable({ providedIn: 'root' })
 export class ProductStore {
   products = signal<Product[]>([]);
@@ -13,9 +10,6 @@ export class ProductStore {
 
   constructor(private productService: ProductsService) {}
 
-  /**
-   * Termékek betöltése (cache-elt, csak ha még nincs adat).
-   */
   async loadProducts() {
     if (this.products().length > 0) return;
 
@@ -23,7 +17,6 @@ export class ProductStore {
     this.error.set(null);
 
     try {
-      // Spinner szimuláció
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
       const data = await this.productService.getProducts();
@@ -36,11 +29,6 @@ export class ProductStore {
     }
   }
 
-  /**
-   * Csökkenti egy adott termék elérhető mennyiségét.
-   * @param productId - a termék azonosítója
-   * @param amount - csökkentés mértéke
-   */
   decrementProductAmount(productId: string, amount: number) {
     this.products.update((products) =>
       products.map((p) =>

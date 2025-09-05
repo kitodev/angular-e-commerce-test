@@ -1,6 +1,5 @@
 @use '../../../../styles/variables.scss' as v;
 
-/** Termék kártya stílusok */
 .product-card {
   display: flex;
   flex-direction: column;
@@ -24,7 +23,6 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   }
 
-  /** Termék kép */
   &__image {
     display: flex;
     align-items: center;
@@ -42,14 +40,12 @@
     }
   }
 
-  /** Termék információk */
   &__title {
     font-size: v.$font-lg;
     margin: v.$spacing-xs 0;
     color: v.$clr-text-default;
   }
 
-  /** Termék ár */
   &__price {
     font-size: v.$font-md;
     font-weight: bold;
@@ -57,14 +53,12 @@
     margin-bottom: v.$spacing-sm;
   }
 
-  /** Raktárkészlet információ */
   &__availability {
     font-size: v.$font-sm;
     color: v.$clr-text-muted;
     margin-bottom: v.$spacing-sm;
   }
 
-  /** Mennyiség választó és gombok */
   &__actions {
     display: flex;
     gap: v.$spacing-sm;
@@ -74,7 +68,6 @@
     margin-top: v.$spacing-sm;
   }
 
-  /** Mennyiség input */
   &__input {
     width: 70px;
     padding: v.$spacing-xs;
@@ -84,7 +77,6 @@
     font-size: v.$font-sm;
   }
 
-  /** Mennyiség szöveg */
   &__quantity {
     margin: v.$spacing-sm 0;
     font-size: v.$font-sm;
